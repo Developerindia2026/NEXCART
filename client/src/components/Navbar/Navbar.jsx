@@ -1,105 +1,141 @@
 import "./Navbar.css";
 import logo from "../../assets/nexchart-logo.png";
 import { Link } from "react-router-dom";
-import { ShoppingCartIcon } from "@animateicons/react/lucide";
-import { UserRoundIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
-import { MenuIcon } from "@animateicons/react/lucide";
-import { XIcon } from "@animateicons/react/lucide";
+
+import {
+  ShoppingCartIcon,
+  UserRoundIcon,
+  MenuIcon,
+  XIcon,
+} from "@animateicons/react/lucide";
 
 function Navbar() {
   const [openMenu, setOpenMenu] = useState(false);
 
+  const toggleMenu = () => {
+    setOpenMenu(!openMenu);
+  };
+
+  const closeMenu = () => {
+    setOpenMenu(false);
+  };
+
   return (
     <>
+      {/* ================= NAVBAR ================= */}
+
       <div className="navbar">
-        {/* logo  */}
+        {/* Logo */}
+
         <div className="nav-logo">
-          <img src={logo} alt="nexchart-logo" />
+          <Link to="/" onClick={closeMenu}>
+            <img src={logo} alt="NexChart Logo" />
+          </Link>
         </div>
 
-        <div className="nav-items">
+        {/* Desktop Navigation */}
+
+        <nav className="nav-items">
           <ul>
             <li>
               <Link to="/">Home</Link>
             </li>
 
             <li>
-              <Link to="/">Collections</Link>
+              <Link to="/collections">Collections</Link>
             </li>
 
             <li>
-              <Link to="/">About</Link>
+              <Link to="/about">About</Link>
             </li>
 
             <li>
-              <Link to="/">Contact</Link>
+              <Link to="/contact">Contact</Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
-        <div className="btn-icons">
-          <button>
-            <ShoppingCartIcon size={30} duration={1.5} color="#ffffff" />
+        {/* Desktop Icons */}
+
+        <div className="desktop-icons">
+          <button className="icon-btn" aria-label="Shopping Cart">
+            <ShoppingCartIcon size={26} duration={1.5} color="#ffffff" />
           </button>
 
-          <button>
-            <UserRoundIcon size={30} duration={1.5} color="#ffffff" />
+          <button className="icon-btn" aria-label="Profile">
+            <UserRoundIcon size={26} duration={1.5} color="#ffffff" />
           </button>
         </div>
 
-        <div className="hamburger" onClick={() => setOpenMenu(true)}>
+        {/* Hamburger */}
+
+        <button
+          className="hamburger"
+          onClick={toggleMenu}
+          aria-label="Open Menu"
+        >
           <MenuIcon size={34} duration={1} color="#ffffff" />
-        </div>
+        </button>
       </div>
 
-      {/* mobile hamburger menu  */}
+      {/* ================= OVERLAY ================= */}
 
-      {openMenu && (
-        <div className="overlay" onClick={() => setOpenMenu(false)}></div>
-      )}
+      {openMenu && <div className="overlay" onClick={closeMenu} />}
 
-      <div className={`mobile-menu ${openMenu ? "active" : ""}`}>
-        <div className="close-btn" onClick={() => setOpenMenu(false)}>
+      {/* ================= MOBILE MENU ================= */}
+
+      <aside className={`mobile-menu ${openMenu ? "active" : ""}`}>
+        {/* Close */}
+
+        <button
+          className="close-btn"
+          onClick={closeMenu}
+          aria-label="Close Menu"
+        >
           <XIcon size={34} duration={1} color="#ffffff" />
-        </div>
+        </button>
+
+        {/* Mobile Links */}
 
         <ul>
           <li>
-            <Link to="/" onClick={() => setOpenMenu(false)}>
+            <Link to="/" onClick={closeMenu}>
               Home
             </Link>
           </li>
 
           <li>
-            <Link to="/" onClick={() => setOpenMenu(false)}>
+            <Link to="/collections" onClick={closeMenu}>
               Collections
             </Link>
           </li>
 
           <li>
-            <Link to="/" onClick={() => setOpenMenu(false)}>
+            <Link to="/about" onClick={closeMenu}>
               About
             </Link>
           </li>
 
           <li>
-            <Link to="/" onClick={() => setOpenMenu(false)}>
+            <Link to="/contact" onClick={closeMenu}>
               Contact
             </Link>
           </li>
         </ul>
 
-        <div className="btn-icons">
-          <button>
-            <ShoppingCartIcon size={30} duration={1.5} color="#ffffff" />
+        {/* Bottom Icons */}
+
+        <div className="mobile-icons">
+          <button className="icon-btn" aria-label="Shopping Cart">
+            <ShoppingCartIcon size={28} duration={1.5} color="#ffffff" />
           </button>
 
-          <button>
-            <UserRoundIcon size={30} duration={1.5} color="#ffffff" />
+          <button className="icon-btn" aria-label="Profile">
+            <UserRoundIcon size={28} duration={1.5} color="#ffffff" />
           </button>
         </div>
-      </div>
+      </aside>
     </>
   );
 }
