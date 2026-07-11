@@ -1,10 +1,11 @@
 import { Route, Routes } from "react-router-dom";
+import IndexPage from "../pages/IndexPage";
 
 function AppRoutes() {
   return <Routes>
     
     {/* index route  */}
-    <Route to="/" />
+    <Route path="/" element={<IndexPage/>}/>
     
     </Routes>;
 }

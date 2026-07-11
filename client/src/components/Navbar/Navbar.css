@@ -15,10 +15,6 @@
     font-family: "Outfit", sans-serif;
 }
 
-body {
-    background: #090909;
-}
-
 /* ===========================
         NAVBAR
 =========================== */
@@ -38,12 +34,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    background: rgba(10, 10, 10, .45);
-
-    backdrop-filter: blur(18px);
-
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    background-color: transparent;
 
     z-index: 1000;
 
@@ -55,8 +46,8 @@ body {
 
 .nav-logo img {
 
-    width: 180px;
-
+    width: 250px;
+margin-top: 20px;
     cursor: pointer;
 
     transition: .35s;
@@ -349,13 +340,15 @@ body {
 
         height: 72px;
 
-        padding: 0 18px;
+        padding: 0 15px;
 
     }
 
     .nav-logo img {
 
-        width: 140px;
+        width: 150px;
+
+        margin-left: -33px;
 
     }
 
@@ -399,52 +392,52 @@ body {
     MOBILE MENU ICONS
 =========================== */
 
-.mobile-menu .btn-icons{
+.mobile-menu .btn-icons {
 
-    display:flex;
+    display: flex;
 
-    justify-content:center;
+    justify-content: center;
 
-    align-items:center;
+    align-items: center;
 
-    gap:18px;
+    gap: 18px;
 
-    margin-top:50px;
-
-}
-
-.mobile-menu .btn-icons button{
-
-    width:52px;
-
-    height:52px;
-
-    border:none;
-
-    border-radius:50%;
-
-    background:rgba(255,255,255,.06);
-
-    backdrop-filter:blur(15px);
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    cursor:pointer;
-
-    transition:.3s ease;
+    margin-top: 50px;
 
 }
 
-.mobile-menu .btn-icons button:hover{
+.mobile-menu .btn-icons button {
 
-    background:#8b5cf6;
+    width: 52px;
 
-    transform:translateY(-3px);
+    height: 52px;
 
-    box-shadow:0 10px 25px rgba(139,92,246,.35);
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .06);
+
+    backdrop-filter: blur(15px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+
+}
+
+.mobile-menu .btn-icons button:hover {
+
+    background: #8b5cf6;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(139, 92, 246, .35);
 
 }
