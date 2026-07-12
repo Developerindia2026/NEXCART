@@ -1,38 +1,68 @@
 import "./Navbar.css";
 import logo from "../../assets/nexchart-logo.png";
-import { Link } from "react-router-dom";
-import { useState } from "react";
 
-import {
-  ShoppingCartIcon,
-  UserRoundIcon,
-  MenuIcon,
-  XIcon,
-} from "@animateicons/react/lucide";
+import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import blackLogo from "../../assets/nexcart-white-logo.png";
+import whiteLogo from "../../assets/nexchart-logo.png";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import AppsOutlinedIcon from "@mui/icons-material/AppsOutlined";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import CallOutlinedIcon from "@mui/icons-material/CallOutlined";
 
 function Navbar() {
   const [openMenu, setOpenMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setOpenMenu(!openMenu);
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 250);
+    };
 
-  const closeMenu = () => {
-    setOpenMenu(false);
-  };
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = openMenu ? "hidden" : "auto";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [openMenu]);
+
+  const closeMenu = () => setOpenMenu(false);
 
   return (
     <>
-      {/* ================= NAVBAR ================= */}
+      {/* ========================= NAVBAR ========================= */}
 
-      <div className="navbar">
+      <header
+        className={`navbar ${scrolled ? "scrolled" : ""} ${
+          openMenu ? "menu-open" : "" }`}
+      >
+        {/* Hamburger */}
+
+        <button
+          className="hamburger"
+          onClick={() => setOpenMenu(true)}
+          aria-label="Open Menu"
+        >
+          <MenuIcon />
+        </button>
+
         {/* Logo */}
 
-        <div className="nav-logo">
-          <Link to="/" onClick={closeMenu}>
-            <img src={logo} alt="NexChart Logo" />
-          </Link>
-        </div>
+        <Link to="/" className="nav-logo" onClick={closeMenu}>
+          <img src={scrolled ? blackLogo : whiteLogo} alt="NEXCART Logo" />
+        </Link>
 
         {/* Desktop Navigation */}
 
@@ -56,83 +86,99 @@ function Navbar() {
           </ul>
         </nav>
 
-        {/* Desktop Icons */}
+        {/* Right Icons */}
 
         <div className="desktop-icons">
-          <button className="icon-btn" aria-label="Shopping Cart">
-            <ShoppingCartIcon size={26} duration={1.5} color="#ffffff" />
+          <button className="icon-btn desktop-only" aria-label="Wishlist">
+            <FavoriteBorderIcon />
           </button>
 
-          <button className="icon-btn" aria-label="Profile">
-            <UserRoundIcon size={26} duration={1.5} color="#ffffff" />
+          <button className="icon-btn desktop-only" aria-label="Cart">
+            <ShoppingCartOutlinedIcon />
+          </button>
+
+          <button className="icon-btn profile-btn" aria-label="Profile">
+            <AccountCircleOutlinedIcon />
           </button>
         </div>
+      </header>
 
-        {/* Hamburger */}
-
-        <button
-          className="hamburger"
-          onClick={toggleMenu}
-          aria-label="Open Menu"
-        >
-          <MenuIcon size={34} duration={1} color="#ffffff" />
-        </button>
-      </div>
-
-      {/* ================= OVERLAY ================= */}
+      {/* ========================= OVERLAY ========================= */}
 
       {openMenu && <div className="overlay" onClick={closeMenu} />}
 
-      {/* ================= MOBILE MENU ================= */}
+      {/* ========================= MOBILE DRAWER ========================= */}
 
       <aside className={`mobile-menu ${openMenu ? "active" : ""}`}>
-        {/* Close */}
+        {/* Header */}
 
-        <button
-          className="close-btn"
-          onClick={closeMenu}
-          aria-label="Close Menu"
-        >
-          <XIcon size={34} duration={1} color="#ffffff" />
-        </button>
+        <div className="mobile-header">
+          <div className="drawer-logo">
+            <img src={logo} alt="NEXCART" />
+          </div>
 
-        {/* Mobile Links */}
+          <button
+            className="close-btn"
+            onClick={closeMenu}
+            aria-label="Close Menu"
+          >
+            <CloseIcon />
+          </button>
+        </div>
 
-        <ul>
-          <li>
-            <Link to="/" onClick={closeMenu}>
-              Home
-            </Link>
-          </li>
+        {/* Navigation */}
 
-          <li>
-            <Link to="/collections" onClick={closeMenu}>
-              Collections
-            </Link>
-          </li>
+        <nav className="mobile-nav">
+          <ul>
+            <li>
+              <Link to="/" onClick={closeMenu}>
+                <HomeOutlinedIcon />
+                <span>Home</span>
+              </Link>
+            </li>
 
-          <li>
-            <Link to="/about" onClick={closeMenu}>
-              About
-            </Link>
-          </li>
+            <li>
+              <Link to="/collections" onClick={closeMenu}>
+                <AppsOutlinedIcon />
+                <span>Collections</span>
+              </Link>
+            </li>
 
-          <li>
-            <Link to="/contact" onClick={closeMenu}>
-              Contact
-            </Link>
-          </li>
-        </ul>
+            <li>
+              <Link to="/about" onClick={closeMenu}>
+                <InfoOutlinedIcon />
+                <span>About</span>
+              </Link>
+            </li>
 
-        {/* Bottom Icons */}
+            <li>
+              <Link to="/contact" onClick={closeMenu}>
+                <CallOutlinedIcon />
+                <span>Contact</span>
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Bottom Buttons */}
 
         <div className="mobile-icons">
-          <button className="icon-btn" aria-label="Shopping Cart">
-            <ShoppingCartIcon size={28} duration={1.5} color="#ffffff" />
+          <button className="icon-btn">
+            <FavoriteBorderIcon />
+
+            <span>Wishlist</span>
           </button>
 
-          <button className="icon-btn" aria-label="Profile">
-            <UserRoundIcon size={28} duration={1.5} color="#ffffff" />
+          <button className="icon-btn">
+            <ShoppingCartOutlinedIcon />
+
+            <span>Cart</span>
+          </button>
+
+          <button className="icon-btn">
+            <AccountCircleOutlinedIcon />
+
+            <span>My Account</span>
           </button>
         </div>
       </aside>

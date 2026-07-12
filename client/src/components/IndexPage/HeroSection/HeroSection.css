@@ -3,221 +3,232 @@
 =========================== */
 
 .main-container {
+  min-height: 100vh;
   width: 100%;
-  height: 100vh;
-  background: url("../../../assets/new-hero.png") center center/cover no-repeat;
-  position: relative;
   display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-.container h1 span{
-    display:inline-block;
-    will-change:transform,opacity;
-}
-
-/* Dark overlay for premium look */
-
-.main-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.75) 0%,
-    rgba(0, 0, 0, 0.45) 35%,
-    rgba(0, 0, 0, 0.15) 70%,
-    rgba(0, 0, 0, 0.05) 100%
-  );
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  /* background-image: url("../../../assets/new-hero.png"); */
+background-image: url("../../../assets//hero-img.png");
+  background-position: center;
+  background-size: cover;
+  padding: 0 8%;
+  color: #ffffff;
+  position: relative;
+  z-index: 2;
 }
 
 .container {
-  position: relative;
-  z-index: 2;
   max-width: 700px;
-  margin-left: 6%;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+}
+
+.subtext-heading {
+  display: inline-block;
+  color: #00d4ff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
 
 .container h1 {
-  color: #ffffff;
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 1.1;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
   font-weight: 800;
+  line-height: 1.05;
   letter-spacing: -2px;
-  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  margin-bottom: 25px;
 }
 
-.container button {
-  width: 240px;
-  height: 62px;
+.container p {
+  max-width: 550px;
+  color: #cfcfcf;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
 
+/* ===========================
+      BUTTON SECTION
+=========================== */
+
+.btn-section {
   display: flex;
-  justify-content: center;
+  gap: 22px;
+  margin-top: 45px;
+  flex-wrap: wrap;
+}
+
+.btn-section button {
+  display: flex;
   align-items: center;
-  gap: 15px;
+  justify-content: center;
+  gap: 12px;
 
-  border: none;
-  outline: none;
-  border-radius: 14px;
+  padding: 15px 32px;
 
-  background: #ffffff;
-  color: #111;
+  font-size: 1rem;
+  font-weight: 600;
 
-  font-size: 1.05rem;
-  font-weight: 700;
-
+  border-radius: 50px;
   cursor: pointer;
+  transition: all .35s ease;
 
-  transition: 0.35s ease;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-}
+  border: 1px solid rgba(255,255,255,.12);
 
-.container button span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  background: rgba(255,255,255,.08);
 
-.container button:hover {
-  transform: translateY(-5px);
-  background: #111;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
   color: white;
 }
 
-.container button:hover svg {
-  color: white !important;
+.btn-section button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-section button svg {
+  font-size: 22px;
+}
+
+/* Primary Button */
+
+.btn-section button:first-child {
+  background: #ffffff;
+  color: #111;
+  border: none;
+}
+
+.btn-section button:first-child:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(255,255,255,.25);
+}
+
+/* Secondary Button */
+
+.btn-section button:last-child:hover {
+  background: rgba(255,255,255,.18);
+  transform: translateY(-5px);
+  border-color: rgba(255,255,255,.25);
 }
 
 /* ===========================
-   1400px
+      RESPONSIVE
 =========================== */
 
-@media (max-width: 1400px) {
+@media (max-width:1200px) {
 
-  .container {
-    max-width: 620px;
-  }
+.container h1{
+    font-size:5rem;
+}
 
 }
 
-/* ===========================
-   1200px
-=========================== */
+@media (max-width:992px){
 
-@media (max-width: 1200px) {
+.main-container{
+    padding:0 6%;
+}
 
-  .container {
-    max-width: 560px;
-    gap: 28px;
-  }
+.container h1{
+    font-size:4.3rem;
+}
 
-  .container button {
-    width: 220px;
-    height: 58px;
-  }
+.container p{
+    font-size:1.05rem;
+}
 
 }
 
-/* ===========================
-   992px
-=========================== */
+@media (max-width:768px){
 
-@media (max-width: 992px) {
+.main-container{
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 25px 80px;
+}
 
-  .main-container {
-    justify-content: center;
-    text-align: center;
-  }
+.container{
+    max-width:100%;
+}
 
-  .main-container::before {
-    background: rgba(0,0,0,0.55);
-  }
+.subtext-heading{
+    font-size:.9rem;
+}
 
-  .container {
-    margin: 0 35px;
-    align-items: center;
-    max-width: 650px;
-  }
+.container h1{
+    font-size:3.3rem;
+    letter-spacing:-1px;
+}
+
+.container p{
+    font-size:1rem;
+    margin:auto;
+}
+
+.btn-section{
+    justify-content:center;
+    width:100%;
+    gap:18px;
+}
+
+.btn-section button{
+    width:220px;
+    padding:15px 20px;
+}
 
 }
 
-/* ===========================
-   Tablets
-=========================== */
+@media (max-width:576px){
 
-@media (max-width: 768px) {
+.container h1{
+    font-size:2.7rem;
+    line-height:1.15;
+}
 
-  .main-container {
-    min-height: 90vh;
-    background-position: 72% center;
-  }
+.container p{
+    font-size:.95rem;
+    line-height:1.7;
+}
 
-  .container {
-    gap: 25px;
-  }
+.btn-section{
+    flex-direction:column;
+    align-items:center;
+}
 
-  .container h1 {
-    letter-spacing: -1px;
-  }
-
-  .container button {
-    width: 210px;
-    height: 56px;
-    font-size: 1rem;
-  }
+.btn-section button{
+    width:100%;
+    max-width:320px;
+}
 
 }
 
-/* ===========================
-   Mobile
-=========================== */
+@media (max-width:400px){
 
-@media (max-width: 576px) {
-
-  .main-container {
-    min-height: 85vh;
-    background-position: 75% center;
-    padding: 0 20px;
-  }
-
-  .container {
-    margin: 0;
-    width: 100%;
-    gap: 22px;
-  }
-
-  .container h1 {
-    font-size: clamp(2rem, 9vw, 3rem);
-    line-height: 1.2;
-  }
-
-  .container button {
-    width: 190px;
-    height: 54px;
-    font-size: 0.95rem;
-  }
-
+.main-container{
+    padding:110px 20px 60px;
 }
 
-/* ===========================
-   Small Mobile
-=========================== */
+.subtext-heading{
+    font-size:.8rem;
+    letter-spacing:2px;
+}
 
-@media (max-width: 400px) {
+.container h1{
+    font-size:2.3rem;
+}
 
-  .container h1 {
-    font-size: 1.9rem;
-  }
+.container p{
+    font-size:.9rem;
+}
 
-  .container button {
-    width: 175px;
-    height: 52px;
-    gap: 10px;
-    font-size: 0.9rem;
-  }
+.btn-section button{
+    font-size:.9rem;
+    padding:14px 18px;
+}
 
 }

@@ -1,14 +1,18 @@
-/* ===========================
-   GOOGLE FONT
-=========================== */
-
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    background: #ffffff;
+    color: #111111;
 }
 
 a {
@@ -23,252 +27,289 @@ button {
     cursor: pointer;
 }
 
-/* ===========================
-   NAVBAR
-=========================== */
+ul {
+    list-style: none;
+}
+
+
+/*==========================
+         NAVBAR
+===========================*/
 
 .navbar {
 
     position: fixed;
     top: 0;
     left: 0;
-
     width: 100%;
-    height: 82px;
-
+    height: 112px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-
-    padding: 55px 15px;
-
-    background-color: transparent;
-
-    z-index: 1000;
-
-    transition: .35s ease;
+    justify-content: space-between;
+    padding: 5px 60px;
+    z-index: 1200;
+    background: transparent;
+    transition:
+        background .35s ease,
+        backdrop-filter .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
 }
 
-/* ===========================
-   LOGO
-=========================== */
+.navbar.scrolled {
+    background: rgba(248, 243, 236, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .08);
+    color: #111;
+}
+
+/*==========================
+          LOGO
+===========================*/
+
+.nav-logo {
+
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
 
 .nav-logo img {
 
-    width: 350px;
+    width: 296px;
+    object-fit: contain;
     transition: .35s;
-    margin-left: 1px;
-    margin-top: 20px;
 }
 
 .nav-logo img:hover {
 
-    transform: scale(1.04);
+    transform: scale(1.03);
 }
 
-/* ===========================
-   NAV LINKS
-=========================== */
+
+/*==========================
+     DESKTOP NAVIGATION
+===========================*/
+
+.nav-items {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
 
 .nav-items ul {
-
     display: flex;
-    gap: 55px;
-   justify-content: center;
-   align-items: center;
-    list-style: none;
+    align-items: center;
+    gap: 46px;
 }
 
-.nav-items li a {
+.nav-items li {
+    position: relative;
+}
 
+.nav-items a {
+    position: relative;
     color: #ffffff;
     font-size: 1.3rem;
-    font-weight: 500;
-
-    position: relative;
-
-    transition: .3s;
+    font-weight: bold;
+    transition: .3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.nav-items li a::after {
+/* Scroll State */
+
+.navbar.scrolled .nav-items a {
+    color: #111;
+}
+
+.navbar.scrolled .nav-items a:hover {
+    color: #000;
+}
+
+.nav-items a:hover {
+
+    color: #ffffff;
+}
+
+.navbar.scrolled .nav-items a::after {
+    background: #111;
+}
+
+
+/*==========================
+        UNDERLINE
+===========================*/
+
+.nav-items a::after {
 
     content: "";
 
     position: absolute;
 
     left: 50%;
-    bottom: -8px;
-
-    width: 0%;
-    height: 2px;
-
-    background: #ffffff;
+    bottom: -7px;
 
     transform: translateX(-50%);
+
+    width: 0;
+
+    height: 2px;
+
+    border-radius: 50px;
+
+    background: #eaeaea;
 
     transition: .35s;
 }
 
-.nav-items li a:hover {
-
-    color: #ffffff;
-}
-
-.nav-items li a:hover::after {
+.nav-items a:hover::after {
 
     width: 100%;
 }
 
-/* ===========================
-   ICONS
-=========================== */
+
+/*==========================
+      DESKTOP ICONS
+===========================*/
 
 .desktop-icons {
 
     display: flex;
-    gap: 15px;
+
+    align-items: center;
+
+    gap: 25px;
+
+    flex-shrink: 0;
 }
+
+
+/*==========================
+      COMMON BUTTON
+===========================*/
 
 .icon-btn {
 
     width: 55px;
     height: 55px;
-  margin-right: 35px;
     display: flex;
-    justify-content: center;
     align-items: center;
-
+    justify-content: center;
     border-radius: 50%;
-
-    background: rgba(255, 255, 255, .05);
-
-    border: 1px solid rgba(255, 255, 255, .08);
-
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
     transition: .35s;
 }
 
-.icon-btn:hover {
-
-    transform: translateY(-4px);
-
-    background: rgba(0, 212, 255, .15);
-
-    border-color: #00d4ff;
-
-    box-shadow: 0 0 25px rgba(0, 212, 255, .35);
+.icon-btn svg {
+    font-size: 22px;
 }
 
-/* ===========================
-   HAMBURGER
-=========================== */
+.icon-btn:hover {
+    background: #ffffff;
+    color: #000;
+    border-color: #e0e0e0;
+    transform: translateY(-3px);
+    box-shadow:
+        0 8px 24px rgba(255, 255, 255, 0.35);
+}
+
+.navbar.scrolled .icon-btn {
+    color: #111;
+    background: rgba(0, 0, 0, .05);
+}
+
+.navbar.scrolled .icon-btn:hover {
+    background: #111;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
+
+
+/*==========================
+       PROFILE BUTTON
+===========================*/
+
+.profile-btn {
+
+    display: flex;
+}
+
+.navbar.scrolled .profile-btn {
+    color: #111;
+}
+
+
+/*==========================
+       HAMBURGER
+===========================*/
 
 .hamburger {
-
     display: none;
-
-    color: white;
-}
-
-/* ===========================
-   OVERLAY
-=========================== */
-
-.overlay {
-
-    position: fixed;
-    inset: 0;
-
-    background: rgba(0, 0, 0, .55);
-
-    backdrop-filter: blur(4px);
-
-    z-index: 999;
-}
-
-/* ===========================
-   MOBILE MENU
-=========================== */
-
-.mobile-menu {
-
-    position: fixed;
-
-    top: 0;
-    right: -100%;
-
-    width: 310px;
-    max-width: 85%;
-
-    height: 100vh;
-
-    background: #111111;
-
-    border-left: 1px solid rgba(255, 255, 255, .08);
-
-    padding: 35px 30px;
-
-    transition: .45s ease;
-
-    z-index: 1001;
-
-    display: flex;
-    flex-direction: column;
-}
-
-.mobile-menu.active {
-
-    right: 0;
-}
-
-.close-btn {
-
-    align-self: flex-end;
-
-    margin-bottom: 50px;
-
-    color: white;
-}
-
-.mobile-menu ul {
-
-    list-style: none;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 32px;
-}
-
-.mobile-menu li a {
-
-    color: white;
-
-    font-size: 19px;
-
-    font-weight: 500;
-
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
     transition: .3s;
 }
 
-.mobile-menu li a:hover {
+.hamburger svg {
 
-    color: #00d4ff;
+    font-size: 30px;
 }
 
-.mobile-icons {
+.hamburger:hover {
 
-    margin-top: auto;
-
-    display: flex;
-
-    gap: 20px;
+    background: rgba(255, 255, 255, 0.08);
 }
 
-/* ===========================
-   RESPONSIVE
-=========================== */
+.navbar.scrolled .hamburger {
+    color: #111;
+}
 
-@media(max-width:950px) {
+.navbar.scrolled .hamburger:hover {
+    background: rgba(0, 0, 0, .06);
+}
+
+/*==========================
+      MOBILE NAVBAR
+===========================*/
+
+.navbar.menu-open {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: 0.25s ease;
+}
+
+@media(max-width:992px) {
+
+    .navbar {
+        height: 72px;
+        padding: 0 18px;
+        display: grid;
+        grid-template-columns: 48px 1fr auto;
+        align-items: center;
+        column-gap: 14px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-logo {
+        justify-content: flex-start;
+    }
+
+    .nav-logo img {
+
+        width: 165px;
+    }
 
     .nav-items {
 
@@ -277,54 +318,475 @@ button {
 
     .desktop-icons {
 
-        display: none;
+        justify-content: flex-end;
+
+        gap: 8px;
     }
 
-    .hamburger {
+    .desktop-only {
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: none !important;
     }
 
-    .nav-logo img {
+    .profile-btn {
 
-        width: 200px;
+        width: 42px;
+        height: 42px;
     }
 
-    .navbar {
+    .profile-btn svg {
 
-        padding: 0 25px;
+        font-size: 22px;
     }
 }
 
-@media(max-width:600px) {
+
+/*==========================
+      SMALL MOBILES
+===========================*/
+
+@media(max-width:480px) {
 
     .navbar {
-
-        height: 75px;
+        margin-top: -17px;
+        height: 100px;
+        padding: 0 14px;
+        grid-template-columns: 42px 1fr auto;
     }
 
     .nav-logo img {
 
         width: 180px;
-        margin-left: -20px;
+        align-items: center;
+        text-align: center;
     }
 
-    .mobile-menu {
+    .hamburger {
 
-        width: 100%;
-        max-width: 100%;
+        width: 40px;
+        height: 40px;
+    }
+
+    .hamburger svg {
+
+        font-size: 28px;
+    }
+
+    .profile-btn {
+
+        width: 44px;
+        height: 44px;
+    }
+
+    .profile-btn svg {
+
+        font-size: 20px;
     }
 }
 
-/* ===========================
-   OPTIONAL SCROLL EFFECT
-=========================== */
 
-.navbar.scrolled {
+/*==========================
+      LARGE DESKTOP
+===========================*/
 
-    background: rgba(10, 10, 10, .75);
+@media(min-width:1600px) {
 
-    box-shadow: 0 15px 45px rgba(0, 0, 0, .35);
+    .navbar {
+
+        padding: 0 90px;
+    }
+
+    .nav-logo img {
+
+        width: 240px;
+    }
+
+    .nav-items ul {
+
+        gap: 60px;
+    }
+}
+
+/*==========================================================
+                NEXCART PREMIUM NAVBAR
+                    PART 2
+==========================================================*/
+
+
+/*==========================
+      OVERLAY
+===========================*/
+
+.overlay {
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, .65);
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    opacity: 1;
+    visibility: visible;
+
+    z-index: 1198;
+
+    transition: .35s;
+}
+
+
+/*==========================
+      MOBILE DRAWER
+===========================*/
+
+.mobile-menu {
+
+    position: fixed;
+
+    top: 0;
+    left: -100%;
+
+    width: min(320px, 85vw);
+
+    height: 100vh;
+
+    background: #111111;
+
+    border-right: 1px solid rgba(255, 255, 255, .08);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+
+    transition: left .4s ease;
+
+    z-index: 1199;
+
+    padding: 22px;
+
+    color: #fff;
+}
+
+.mobile-menu.active {
+
+    left: 0;
+}
+
+
+/* Hide drawer on desktop */
+
+.mobile-menu,
+.overlay {
+
+    display: none;
+}
+
+
+/*==========================
+      MOBILE ONLY
+===========================*/
+
+@media(max-width:992px) {
+
+    .mobile-menu {
+
+        display: flex;
+    }
+
+    .overlay {
+
+        display: block;
+    }
+
+}
+
+
+/*==========================
+      HEADER
+===========================*/
+
+.mobile-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+
+/*==========================
+      DRAWER LOGO
+===========================*/
+
+.drawer-logo {
+
+    display: flex;
+
+    align-items: center;
+}
+
+.drawer-logo img {
+
+    width: 150px;
+
+    object-fit: contain;
+}
+
+
+/*==========================
+      CLOSE BUTTON
+===========================*/
+
+.close-btn {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: #fff;
+
+    transition: .3s;
+}
+
+.close-btn svg {
+
+    font-size: 30px;
+}
+
+.close-btn:hover {
+
+    background: rgba(255, 255, 255, .08);
+
+    transform: rotate(90deg);
+}
+
+
+/*==========================
+      MOBILE NAV
+===========================*/
+
+.mobile-nav {
+
+    width: 100%;
+}
+
+.mobile-nav ul {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+.mobile-nav li {
+
+    width: 100%;
+}
+
+.mobile-nav a {
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    transition: .3s ease;
+}
+
+.mobile-nav a svg {
+
+    font-size: 24px;
+
+    flex-shrink: 0;
+}
+
+.mobile-nav a:hover {
+
+    background: rgba(255, 255, 255, .06);
+
+    color: #ffffff;
+
+    padding-left: 24px;
+}
+
+
+/*==========================
+      BOTTOM BUTTONS
+===========================*/
+
+.mobile-icons {
+
+    margin-top: auto;
+
+    padding-top: 30px;
+
+    border-top: 1px solid rgba(255, 255, 255, .08);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.mobile-icons .icon-btn {
+
+    width: 100%;
+
+    height: 54px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 18px;
+
+    padding: 0 18px;
+
+    background: rgba(255, 255, 255, .05);
+
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, .06);
+
+    transition: .3s;
+}
+
+.mobile-icons .icon-btn svg {
+
+    font-size: 24px;
+}
+
+.mobile-icons .icon-btn span {
+
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+.mobile-icons .icon-btn:hover {
+
+    background: #ffffff;
+
+    color: #000;
+
+    transform: translateX(6px);
+
+    box-shadow: 0 10px 25px rgba(0, 212, 255, .30);
+}
+
+
+/*==========================
+      SCROLLBAR
+===========================*/
+
+.mobile-menu::-webkit-scrollbar {
+
+    width: 6px;
+}
+
+.mobile-menu::-webkit-scrollbar-thumb {
+
+    background: #00d4ff;
+
+    border-radius: 50px;
+}
+
+.mobile-menu::-webkit-scrollbar-track {
+
+    background: transparent;
+}
+
+
+/*==========================
+      SMALL PHONES
+===========================*/
+
+@media(max-width:480px) {
+
+    .mobile-menu {
+
+        width: 280px;
+
+        padding: 18px;
+    }
+
+    .drawer-logo img {
+
+        width: 135px;
+    }
+
+    .mobile-nav a {
+
+        font-size: 15px;
+
+        padding: 14px 16px;
+    }
+
+    .mobile-nav a svg {
+
+        font-size: 22px;
+    }
+
+    .mobile-icons {
+
+        padding-top: 24px;
+    }
+
+    .mobile-icons .icon-btn {
+
+        height: 50px;
+
+        gap: 15px;
+    }
+
+    .mobile-icons .icon-btn svg {
+
+        font-size: 22px;
+    }
+
+}
+
+
+/*==========================
+      ULTRA WIDE
+===========================*/
+
+@media(min-width:2200px) {
+
+    .navbar {
+
+        max-width: 1800px;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+    }
+
 }
